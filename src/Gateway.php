@@ -84,6 +84,15 @@ class Gateway extends AbstractGateway
 
     /**
      * @param array $parameters
+     * @return \Omnipay\Common\Message\RefundRequest
+     */
+    public function refund(array $parameters = array())
+    {
+        return $this->createRequest('\Omnipay\Beanstream\Message\RefundRequest', $parameters);
+    }
+
+    /**
+     * @param array $parameters
      * @return \Omnipay\Beanstream\Message\CreateProfileRequest
      */
     public function createProfile(array $parameters = array())
