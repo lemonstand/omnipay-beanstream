@@ -34,6 +34,18 @@ class GatewayTest extends GatewayTestCase
         $this->assertSame('POST', $request->getHttpMethod());
     }
 
+    public function testRefund()
+    {
+        $request = $this->gateway->refund(
+            array(
+                'amount' => '10.00'
+            )
+        );
+        $this->assertInstanceOf('Omnipay\Beanstream\Message\RefundRequest', $request);
+        $this->assertSame('10.00', $request->getAmount());
+        $this->assertSame('POST', $request->getHttpMethod());
+    }
+
     public function testCreateProfileWithCard()
     {
         $request = $this->gateway->createProfile(
