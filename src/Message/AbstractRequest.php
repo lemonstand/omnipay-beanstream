@@ -2,7 +2,7 @@
 
 abstract class AbstractRequest extends \Omnipay\Common\Message\AbstractRequest
 {
-    protected $endpoint = 'https://www.beanstream.com/api/v1';
+    protected $endpoint = 'https://api.bam.shift4api.net';
 
     public function getEndpoint()
     {
